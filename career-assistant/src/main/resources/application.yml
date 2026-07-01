@@ -1,0 +1,43 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: career-assistant
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/career_assistant
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  jwt:
+    secret: "CHANGE_ME_super_secret_key_min_32_chars_long_please"
+    expiration-ms: 86400000 # 24h
+
+  ai:
+    provider: stub   # stub | openai | llama
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4o-mini
+      base-url: https://api.openai.com/v1
+
+logging:
+  level:
+    com.careerassistant: DEBUG
+    org.springframework.security: INFO
